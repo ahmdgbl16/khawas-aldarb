@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<title>خواص الضرب - أ. أحمد أبو جبل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1810;--brown:#4a2e1b;--gold:#8c6d3b;--gold-soft:#c4a97d;--paper:#fcf8f0;--cream:#f7f1e5;--muted:#7a5828;--red:#dc2626;--green:#15803d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Cairo',sans-serif;background:#2c221e;color:var(--ink);padding:16px 8px 40px;min-height:100vh;overflow-x:hidden}
+.hf{font-family:'Cairo',sans-serif}
+@page{size:A4 portrait;margin:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.app-title{text-align:center;font-weight:900;font-size:clamp(15px,4.2vw,20px);color:#f3d59a;margin-bottom:12px;text-shadow:0 2px 8px rgba(0,0,0,.4);padding:0 8px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:16px;z-index:10;position:relative}
+.btn{font-family:'Cairo',sans-serif;font-weight:700;font-size:14px;border:0;border-radius:12px;padding:10px 14px;cursor:pointer;color:#fff;background:#b45309;box-shadow:0 4px 10px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent}
+.btn.alt{background:#4a2e1b}.btn.on{background:var(--green)}
+.score{font-family:'Cairo',sans-serif;font-weight:900;background:#fff8eb;color:var(--brown);border:2px solid var(--gold);border-radius:12px;padding:8px 14px;font-size:14px}
+
+#pages{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;max-width:900px;margin:0 auto}
+.page{width:100%;max-width:210mm;background:var(--paper);
+  background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.8),rgba(245,235,218,.5));
+  border:4px double var(--gold);outline:2px solid var(--brown);outline-offset:-8px;
+  padding:12px 14px 10px;display:flex;flex-direction:column;position:relative;box-shadow:0 12px 36px rgba(0,0,0,.45)}
+.corner{position:absolute;width:22px;height:22px;border:3px solid var(--gold);pointer-events:none}
+.c-tl{top:4px;left:4px;border-right:0;border-bottom:0}.c-tr{top:4px;right:4px;border-left:0;border-bottom:0}
+.c-bl{bottom:4px;left:4px;border-right:0;border-top:0}.c-br{bottom:4px;right:4px;border-left:0;border-top:0}
+
+header{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:8px}
+.ribbon{display:inline-block;background:var(--brown);color:var(--paper);padding:2px 14px;border-radius:99px;font-weight:700;font-size:12px;margin-bottom:4px}
+h1{font-size:clamp(15px,4.2vw,20px);font-weight:900;line-height:1.35}
+.sub{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
+
+.skill{background:#fff;border:2px solid var(--gold);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.skill h3{font-family:'Cairo',sans-serif;font-size:13px;color:var(--brown);margin-bottom:6px;display:flex;align-items:center;gap:6px;line-height:1.4}
+.skill h3 .ic{background:var(--brown);color:#f3d59a;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}
+
+.q{margin-bottom:7px;padding:6px 8px;background:var(--cream);border-radius:8px;border:1px dashed var(--gold-soft);transition:all .25s;break-inside:avoid;page-break-inside:avoid}
+.q.ok{background:#dcfce7;border-color:var(--green);border-style:solid}
+.q.bad{background:#fee2e2;border-color:var(--red);border-style:solid}
+.q .q-num{font-family:'Cairo',sans-serif;font-size:11px;font-weight:900;background:var(--gold);color:#fff;border-radius:99px;padding:1px 8px;display:inline-block;margin-left:6px}
+.q .q-txt{font-weight:700;font-size:13.5px;line-height:1.55}
+.opts{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:5px;padding-right:4px}
+.opts label{font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;padding:3px 6px;border-radius:6px;transition:background .2s}
+.opts label:hover{background:rgba(140,109,59,.12)}
+.opts input{accent-color:var(--brown);width:15px;height:15px}
+
+.feedback{font-size:12px;font-weight:800;margin-top:4px;display:none;align-items:center;gap:4px}
+.q.ok .feedback,.q.bad .feedback{display:flex}
+.q.ok .feedback{color:var(--green)}
+.q.bad .feedback{color:var(--red)}
+
+.note{background:#fff8eb;border:1px solid var(--gold);border-radius:10px;padding:6px 10px;text-align:center;font-size:12px;font-weight:700;margin-top:4px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-size:10px;font-weight:700;color:var(--muted);padding:5px 4px 0;border-top:1px solid var(--gold);margin-top:auto}
+.spacer{flex:1}
+.idline{display:flex;flex-wrap:wrap;gap:8px;font-family:'Cairo',sans-serif;font-weight:700;font-size:12px;margin-bottom:6px}
+.idline span{flex:1;min-width:90px;border-bottom:1.5px dotted var(--gold);padding-bottom:2px}
+
+@media print{
+  body{background:none!important;padding:0!important}.no-print{display:none!important}
+  #pages{display:block!important;max-width:none!important;gap:0!important}
+  .page{width:210mm!important;height:auto!important;max-width:none!important;min-height:297mm!important;box-shadow:none!important;page-break-after:always;margin:0;padding:7mm 9mm 5mm;overflow:visible!important}
+  .page:last-child{page-break-after:auto}
+  .q,.skill,header,.note,.foot,.idline{break-inside:avoid!important;page-break-inside:avoid!important}
+}
+@media screen and (max-width:480px){.btn{font-size:12px;padding:8px 10px}.page{padding:10px 8px}.opts{flex-direction:column;gap:4px}}
+</style>
+<script>
+/* ملكية: إعداد المعلم أحمد فتحي أبو جبل — خواص الضرب، النسخ الرسمية على نطاقاته المعتمدة فقط */
+(function(){var ok=['ahmdgbl16.github.io','ahmedgabal.com','www.ahmedgabal.com','localhost','127.0.0.1',''];var h=location.hostname,p=location.protocol;if(p==='capacitor:'||p==='ionic:'||p==='file:'||ok.indexOf(h)>-1)return;document.documentElement.style.display='none';document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<div dir="rtl" style="font-family:sans-serif;text-align:center;padding:60px 24px;font-size:22px;line-height:2">هذا التطبيق ملك للمعلم أحمد فتحي أبو جبل<br>وهذه نسخة غير مصرح بها لا تعمل خارج المواقع الرسمية</div>';document.documentElement.style.display='block';});})();
+</script>
+</head>
+<body>
+<div class="app-title no-print hf">الرياضيات – خواص الضرب · مفاهيم أساسية</div>
+<div class="toolbar no-print">
+  <button class="btn alt hf" onclick="resetAll()">↺ إعادة التعيين</button>
+  <button class="btn hf" onclick="window.print()">📄 تصدير PDF</button>
+  <div class="score" id="score">الدرجة: ٠ / ١٢</div>
+</div>
+
+<div id="pages">
+
+<!-- ==================== الصفحة ١ ==================== -->
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">خواص الضرب والمفاهيم الأساسية</h1>
+    <p class="sub">تصحيح تلقائي فوري · الصف السادس</p>
+  </header>
+  <div class="idline"><span>الاسم:</span><span>الصف:</span><span>التاريخ:</span></div>
+
+  <div class="skill">
+    <h3 class="hf"><span class="ic">١</span> أكمل الفراغات باختيار الإجابة الصحيحة</h3>
+
+    <div class="q" data-ans="صفر" data-pts="1">
+      <span class="q-num">١</span>
+      <span class="q-txt">ناتج ضرب صفر في عدد = ........</span>
+      <div class="opts">
+        <label><input type="radio" name="q1" value="واحد"> واحد</label>
+        <label><input type="radio" name="q1" value="صفر"> صفر</label>
+        <label><input type="radio" name="q1" value="العدد نفسه"> العدد نفسه</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="العدد نفسه" data-pts="1">
+      <span class="q-num">٢</span>
+      <span class="q-txt">ناتج ضرب واحد في عدد = ........</span>
+      <div class="opts">
+        <label><input type="radio" name="q2" value="صفر"> صفر</label>
+        <label><input type="radio" name="q2" value="واحد"> واحد</label>
+        <label><input type="radio" name="q2" value="العدد نفسه"> العدد نفسه</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="٠ أو ٥" data-pts="1">
+      <span class="q-num">٣</span>
+      <span class="q-txt">آحاد ناتج ضرب عدد في ٥ دائمًا ........</span>
+      <div class="opts">
+        <label><input type="radio" name="q3" value="٠ أو ٥"> ٠ أو ٥</label>
+        <label><input type="radio" name="q3" value="زوجي فقط"> زوجي فقط</label>
+        <label><input type="radio" name="q3" value="فردي فقط"> فردي فقط</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الضرب" data-pts="1">
+      <span class="q-num">٤</span>
+      <span class="q-txt">عملية تجري على عددين وتمثل جمعًا متكررًا تسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="q4" value="الجمع"> الجمع</label>
+        <label><input type="radio" name="q4" value="الضرب"> الضرب</label>
+        <label><input type="radio" name="q4" value="الطرح"> الطرح</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="جملة الضرب" data-pts="1">
+      <span class="q-num">٥</span>
+      <span class="q-txt">٧ × ٥ = ٣٥ تُسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="q5" value="جملة الضرب"> جملة الضرب</label>
+        <label><input type="radio" name="q5" value="ناتج الجمع"> ناتج الجمع</label>
+        <label><input type="radio" name="q5" value="معادلة"> معادلة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الشبكات" data-pts="1">
+      <span class="q-num">٦</span>
+      <span class="q-txt">ترتيب الأشياء في صفوف متساوية وأعمدة متساوية يسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="q6" value="الصفوف"> الصفوف</label>
+        <label><input type="radio" name="q6" value="الشبكات"> الشبكات</label>
+        <label><input type="radio" name="q6" value="المجموعات"> المجموعات</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="عوامل" data-pts="1">
+      <span class="q-num">٧</span>
+      <span class="q-txt">الأعداد التي يتم ضربها تسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="q7" value="نواتج"> نواتج</label>
+        <label><input type="radio" name="q7" value="عوامل"> عوامل</label>
+        <label><input type="radio" name="q7" value="مقسومات"> مقسومات</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة الرياضيات</span><span>صفحة ١ من ٢</span></div>
+</section>
+
+<!-- ==================== الصفحة ٢ ==================== -->
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">خواص الضرب (تابع)</h1>
+    <p class="sub">خاصية الإبدال · التجميع · العنصر المحايد · الضرب في صفر</p>
+  </header>
+
+  <div class="skill">
+    <h3 class="hf"><span class="ic">٢</span> أكمل واختَر الخاصية الصحيحة</h3>
+
+    <div class="q" data-ans="ناتج الضرب" data-pts="1">
+      <span class="q-num">٨</span>
+      <span class="q-txt">العدد الناتج من ضرب العوامل يسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="q8" value="العامل"> العامل</label>
+        <label><input type="radio" name="q8" value="ناتج الضرب"> ناتج الضرب</label>
+        <label><input type="radio" name="q8" value="المضروب"> المضروب</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="خاصية الإبدال" data-pts="1">
+      <span class="q-num">٩</span>
+      <span class="q-txt">تغيير ترتيب الأعداد المضروبة لا يغيّر ناتج الضرب ← تُسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="q9" value="خاصية الإبدال"> خاصية الإبدال</label>
+        <label><input type="radio" name="q9" value="خاصية التجميع"> خاصية التجميع</label>
+        <label><input type="radio" name="q9" value="خاصية التوزيع"> خاصية التوزيع</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="خاصية التجميع" data-pts="1">
+      <span class="q-num">١٠</span>
+      <span class="q-txt">تجميع ضرب العوامل لا يغيّر ناتج الضرب ← تُسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="q10" value="خاصية الإبدال"> خاصية الإبدال</label>
+        <label><input type="radio" name="q10" value="خاصية التجميع"> خاصية التجميع</label>
+        <label><input type="radio" name="q10" value="خاصية العنصر المحايد"> خاصية العنصر المحايد</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="خاصية الضرب في صفر" data-pts="1">
+      <span class="q-num">١١</span>
+      <span class="q-txt">عند ضرب أي عدد في صفر يكون الناتج صفر ← تُسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="q11" value="خاصية العنصر المحايد الضربي"> خاصية العنصر المحايد الضربي</label>
+        <label><input type="radio" name="q11" value="خاصية الضرب في صفر"> خاصية الضرب في صفر</label>
+        <label><input type="radio" name="q11" value="خاصية الإبدال"> خاصية الإبدال</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="خاصية العنصر المحايد الضربي" data-pts="1">
+      <span class="q-num">١٢</span>
+      <span class="q-txt">تُسمى خاصية ضرب العدد في ١ ........</span>
+      <div class="opts">
+        <label><input type="radio" name="q12" value="خاصية الضرب في صفر"> خاصية الضرب في صفر</label>
+        <label><input type="radio" name="q12" value="خاصية العنصر المحايد الضربي"> خاصية العنصر المحايد الضربي</label>
+        <label><input type="radio" name="q12" value="خاصية الإبدال"> خاصية الإبدال</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <div class="note">💡 اختر الإجابة فيظهر التصحيح فورًا: أخضر = صحيحة · أحمر = خاطئة مع الإجابة الصحيحة</div>
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة الرياضيات</span><span>صفحة ٢ من ٢</span></div>
+</section>
+</div>
+
+<script>const _0x2e3c00=_0x5ca7;(function(_0x38fca2,_0x1d22fd){const _0x120dda=_0x5ca7,_0x21cbe9=_0x38fca2();while(!![]){try{const _0x4327cd=-parseInt(_0x120dda(0x7b))/0x1*(-parseInt(_0x120dda(0x8a))/0x2)+-parseInt(_0x120dda(0x73))/0x3*(-parseInt(_0x120dda(0x8d))/0x4)+-parseInt(_0x120dda(0x8c))/0x5+-parseInt(_0x120dda(0x85))/0x6+-parseInt(_0x120dda(0x74))/0x7+parseInt(_0x120dda(0x87))/0x8*(-parseInt(_0x120dda(0x75))/0x9)+parseInt(_0x120dda(0x84))/0xa;if(_0x4327cd===_0x1d22fd)break;else _0x21cbe9['push'](_0x21cbe9['shift']());}catch(_0x2986c4){_0x21cbe9['push'](_0x21cbe9['shift']());}}}(_0x21a8,0x9f596));const AR=_0x2e3c00(0x78),ar=_0x363888=>String(_0x363888)['replace'](/\d/g,_0x5a9b9b=>AR[_0x5a9b9b]);function check(_0x39ac93){const _0x153e29=_0x2e3c00,_0x3a72d7=_0x39ac93['querySelector'](_0x153e29(0x86)),_0x1125e4=_0x39ac93[_0x153e29(0x88)](_0x153e29(0x83));if(!_0x3a72d7){_0x39ac93[_0x153e29(0x7d)][_0x153e29(0x7f)]('ok',_0x153e29(0x72)),_0x1125e4[_0x153e29(0x76)]='';return;}const _0x6de23c=_0x3a72d7['value']===_0x39ac93[_0x153e29(0x70)][_0x153e29(0x6f)];_0x39ac93[_0x153e29(0x7d)][_0x153e29(0x8f)]('ok',_0x6de23c),_0x39ac93[_0x153e29(0x7d)][_0x153e29(0x8f)](_0x153e29(0x72),!_0x6de23c),_0x6de23c?_0x1125e4['innerHTML']=_0x153e29(0x81):_0x1125e4[_0x153e29(0x7a)]=_0x153e29(0x90)+_0x39ac93[_0x153e29(0x70)][_0x153e29(0x6f)]+'</b>',updateScore();}function _0x21a8(){const _0x563ba4=['CMvTB3zL','ic8G','4PYfinIL2kZyP9IO2kKG2lxyRDMk2k3yQq','zM9YrwfJAa','lMzLzwrIywnR','mJi5mtq4ndbmAw5qt2i','nta1mdm4mhLlDw5RrG','Aw5WDxq6y2HLy2TLza','odK2ofPYDhnTzq','CxvLCNLtzwXLy3rVCG','Aw5WDxrBDhLWzt1YywrPB10','mKfXChHluq','z2v0rwXLBwvUDej5swq','ndi2odi5nunSuKXjta','mJK1oti4ofPwDMLfDW','ChrZ','Dg9Nz2XL','4PQG77IpinIL2kZyP9IO2kKG2k7yP9I32kByQsdcTYdyP9Me2lxyRDMk2k3yQtOGpgi+','yw5Z','zgf0yxnLDa','y2HHBMDL','yMfK','m0jrzhj0uG','ndqZmZyYnxbPELLiuW','mtaXmdDvAwDesey','Dgv4DenVBNrLBNq','C2nVCMu','2AdzODMI2ApzPnML2ABzP9MO2AK','y29UDgfPBNm','Aw5Uzxjive1m','mtiWotaZnxf4EgnyCq','y2HLy2TLza','y2XHC3nmAxn0','CxvLCNLtzwXLy3rVCKfSBa'];_0x21a8=function(){return _0x563ba4;};return _0x21a8();}function updateScore(){const _0xd4ee58=_0x2e3c00;let _0x697fb6=0x0,_0x819399=0x0;document[_0xd4ee58(0x7e)]('.q')['forEach'](_0x53f36f=>{const _0x2b34d7=_0xd4ee58,_0x3c4d8a=parseFloat(_0x53f36f[_0x2b34d7(0x70)][_0x2b34d7(0x8e)])||0x1;_0x819399+=_0x3c4d8a;if(_0x53f36f['classList'][_0x2b34d7(0x79)]('ok'))_0x697fb6+=_0x3c4d8a;}),document[_0xd4ee58(0x8b)](_0xd4ee58(0x77))[_0xd4ee58(0x76)]='الدرجة:\x20'+ar(_0x697fb6)+_0xd4ee58(0x80)+ar(_0x819399);}function resetAll(){const _0x396964=_0x2e3c00;document[_0x396964(0x7e)](_0x396964(0x89))[_0x396964(0x82)](_0x48d62f=>_0x48d62f[_0x396964(0x7c)]=![]),document[_0x396964(0x7e)]('.q')[_0x396964(0x82)](_0x1d2aa2=>{const _0x3c8a51=_0x396964;_0x1d2aa2[_0x3c8a51(0x7d)][_0x3c8a51(0x7f)]('ok','bad'),_0x1d2aa2[_0x3c8a51(0x88)](_0x3c8a51(0x83))[_0x3c8a51(0x76)]='';}),updateScore();}function _0x5ca7(_0x245ce4,_0x4e515d){_0x245ce4=_0x245ce4-0x6f;const _0x21a8a7=_0x21a8();let _0x5ca77f=_0x21a8a7[_0x245ce4];if(_0x5ca7['iwesXh']===undefined){var _0xad7aae=function(_0x1c69c9){const _0x1952eb='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x363888='',_0x5a9b9b='';for(let _0x39ac93=0x0,_0x3a72d7,_0x1125e4,_0x6de23c=0x0;_0x1125e4=_0x1c69c9['charAt'](_0x6de23c++);~_0x1125e4&&(_0x3a72d7=_0x39ac93%0x4?_0x3a72d7*0x40+_0x1125e4:_0x1125e4,_0x39ac93++%0x4)?_0x363888+=String['fromCharCode'](0xff&_0x3a72d7>>(-0x2*_0x39ac93&0x6)):0x0){_0x1125e4=_0x1952eb['indexOf'](_0x1125e4);}for(let _0x697fb6=0x0,_0x819399=_0x363888['length'];_0x697fb6<_0x819399;_0x697fb6++){_0x5a9b9b+='%'+('00'+_0x363888['charCodeAt'](_0x697fb6)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x5a9b9b);};_0x5ca7['xuRrCC']=_0xad7aae,_0x5ca7['EpnVaT']={},_0x5ca7['iwesXh']=!![];}const _0x5b72c5=_0x21a8a7[0x0],_0x1b300a=_0x245ce4+_0x5b72c5,_0x134674=_0x5ca7['EpnVaT'][_0x1b300a];return!_0x134674?(_0x5ca77f=_0x5ca7['xuRrCC'](_0x5ca77f),_0x5ca7['EpnVaT'][_0x1b300a]=_0x5ca77f):_0x5ca77f=_0x134674,_0x5ca77f;}document['addEventListener'](_0x2e3c00(0x71),_0x3390f0=>{const _0x2a61d5=_0x3390f0['target']['closest']('.q');if(_0x2a61d5)check(_0x2a61d5);}),updateScore();</script>
+
+<!-- trial15-gate -->
+<div id="trialGate" style="display:none;position:fixed;inset:0;z-index:2147483647;background:#0c1a10;color:#fff;font-family:system-ui,sans-serif;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
+  <div style="max-width:560px;width:100%;background:#12271a;border:2px solid #c9a227;border-radius:22px;padding:38px 26px;text-align:center;box-sizing:border-box">
+    <div style="font-size:60px">🔒</div>
+    <h2 style="font-size:32px;margin:12px 0;line-height:1.7">تم الوصول إلى الحد الأقصى من الاستخدام المجاني</h2>
+    <p style="font-size:22px;line-height:1.9">للحصول على النسخة الكاملة المفتوحة تواصل مع الرقم</p>
+    <p style="font-size:32px;font-weight:900;direction:ltr;margin:6px 0">00966561309994</p>
+    <p style="font-size:24px;font-weight:800;margin:8px 0">المالك: أحمد فتحي أبو جبل</p>
+    <div style="margin-top:14px">
+      <a href="tel:+966561309994" style="display:inline-block;background:#1d7a3a;color:#fff;text-decoration:none;font-size:22px;font-weight:800;border-radius:14px;padding:12px 22px;margin:4px">📞 اتصال</a>
+      <a href="https://api.whatsapp.com/send?phone=966561309994" style="display:inline-block;background:#1d7a3a;color:#fff;text-decoration:none;font-size:22px;font-weight:800;border-radius:14px;padding:12px 22px;margin:4px">💬 واتساب</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    if(location.protocol === "file:") return;
+    var key = "trial15:" + location.host + location.pathname;
+    var n = parseInt(localStorage.getItem(key) || "0", 10) || 0;
+    n++;
+    localStorage.setItem(key, String(n));
+    if(n > 15){
+      var g = document.getElementById("trialGate");
+      if(g){ g.style.display = "flex"; }
+      document.body.style.overflow = "hidden";
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
